@@ -94,10 +94,23 @@ for (const count of [500, 1000, 2000]) {
   test(`${count} elements`, async ({ page }) => {
     await enter(page);
     const id = await seed(page, count);
-    const start = Date.now();
-    await page.goto(`/#/board/${id}`);
-    await elements(page).first().waitFor();
-    const opened = Date.now() - start;
+    // The first visit also downloads the whole app for offline use. That is not what is measured here.
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    const opened = await page.evaluate(
+      (hash) =>
+        new Promise<number>((resolve) => {
+          const start = performance.now();
+          const observer = new MutationObserver(() => {
+            if (!document.querySelector('[data-element-id]')) return;
+            observer.disconnect();
+            // Two frames later the content has been painted.
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now() - start))));
+          });
+          observer.observe(document.body, { childList: true, subtree: true });
+          location.hash = hash;
+        }),
+      `#/board/${id}`,
+    );
     const mounted = await elements(page).count();
     expect(mounted, 'only what is near the screen is mounted').toBeLessThan(count);
     await page.waitForTimeout(400);

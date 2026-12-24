@@ -371,6 +371,12 @@
     font-weight: 450;
   }
 
+  @media (pointer: coarse) {
+    .menu-item .kbd {
+      display: none;
+    }
+  }
+
   .kbd-boxed > kbd {
     display: inline-grid;
     place-items: center;

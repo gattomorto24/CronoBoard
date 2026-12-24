@@ -9,6 +9,9 @@ export const test = base.extend<{ problems: string[] }>({
       page.on('console', (m) => {
         if (m.type() === 'error' || m.type() === 'warning') problems.push(m.text());
       });
+      // Playwright intercepts the file picker only while someone listens. Switching that on and off
+      // races with the key press that opens the picker, so one listener stays for the whole test.
+      page.on('filechooser', () => undefined);
       await use(problems);
       expect(problems, 'errors in the console').toEqual([]);
     },

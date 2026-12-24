@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "description": "A local-first infinite canvas for notes, drawings and connected ideas.",
   "author": "Crono Industries",
+  "license": "UNLICENSED",
+  "homepage": "https://gattomorto24.github.io/CronoBoard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gattomorto24/CronoBoard.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
