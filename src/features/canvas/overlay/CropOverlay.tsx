@@ -116,7 +116,6 @@ function Cropper({ el }: { el: ImageElement }) {
               onPointerDown={(e) => drag(e, 0, 0)}
             >
               <svg className="absolute inset-0 size-full" aria-hidden>
-                <path d="" />
                 {[1, 2].map((n) => (
                   <g key={n} stroke="#fff" strokeOpacity=".45">
                     <line x1={pct(n / 3)} x2={pct(n / 3)} y1="0" y2="100%" />

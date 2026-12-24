@@ -206,7 +206,9 @@ export default function CommandPalette() {
                 setIndex(0);
               }}
             />
-            <Kbd keys="Escape" boxed />
+            <span className="max-sm:hidden">
+              <Kbd keys="Escape" boxed />
+            </span>
           </div>
           <div ref={list} id="palette-list" role="listbox" aria-label={t('Results')} className="min-h-0 flex-1 overflow-y-auto p-1.5">
             {groups.map((group) => (

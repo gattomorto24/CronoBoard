@@ -56,12 +56,14 @@ export function useEditorShortcuts(): void {
     const onKeyDown = (e: KeyboardEvent) => {
       if (blocked(e.target)) return;
       const onCanvas = e.target === document.body || (e.target as Element).closest?.('.board-canvas');
+      const editor = useEditor.getState();
+      // Letters belong to the element being edited, even if its field has not taken focus yet.
+      if (editor.editingId && !e.ctrlKey && !e.metaKey && e.key !== 'Escape') return;
       if (e.code === 'Space' && onCanvas) {
         e.preventDefault();
         if (!e.repeat) useInteraction.setState({ spaceDown: true });
         return;
       }
-      const editor = useEditor.getState();
       if (onCanvas) {
         const arrow = ARROWS[e.key];
         if (arrow && editor.selection.length && !e.ctrlKey && !e.metaKey) {

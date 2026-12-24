@@ -35,14 +35,15 @@ self.addEventListener('fetch', (event) => {
   // The whole app is one document, so every navigation resolves to the cached shell.
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.open(SHELL).then(async (cache) => (await cache.match('./')) ?? fetch(request)),
+      caches.open(SHELL).then(async (cache) => (await cache.match('./', { ignoreVary: true })) ?? fetch(request)),
     );
     return;
   }
 
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request, { ignoreSearch: true });
+      // The host may add `Vary: Origin`, which would make identical files look different.
+      const cached = await caches.match(request, { ignoreSearch: true, ignoreVary: true });
       if (cached) return cached;
       const response = await fetch(request);
       if (response.ok && url.pathname.includes('/pdfjs/')) {

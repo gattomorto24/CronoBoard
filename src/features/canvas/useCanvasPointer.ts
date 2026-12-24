@@ -1,10 +1,10 @@
 import { useEffect, type RefObject } from 'react';
 import { openSelected } from '@/features/commands/actions';
 import { pointer } from '@/features/commands/clipboard';
-import { useTableFocus } from '@/features/elements/tableFocus';
-import { select, startEditing, stopEditing, useEditor, withGroups } from '@/stores/editor';
+import { textEntry } from '@/features/text/entry';
+import { select, stopEditing, useEditor, withGroups } from '@/stores/editor';
 import { useInteraction } from '@/stores/interaction';
-import { useTools, setTool, type DrawMode } from '@/stores/tools';
+import { useTools, type DrawMode } from '@/stores/tools';
 import { cameraAt, panBy, setCamera, stopAnimation, toBoard, useViewport } from '@/stores/viewport';
 import type { Id, Side } from '@/types/model';
 import { connectSession, endpointSession } from './interactions/connect';
@@ -19,9 +19,6 @@ import type { Handle } from './logic/transform';
 
 const DOUBLE_TAP = 360;
 const EDITABLE_BY_TAP = new Set(['sticky', 'text', 'checklist', 'table', 'code']);
-
-/** Text caret target of the double-click that opened an editor. */
-export const editPoint: { at: { left: number; top: number } | null } = { at: null };
 
 /**
  * Turns raw pointer events into sessions. There is exactly one pointer owner at a time;
@@ -72,7 +69,7 @@ export function useCanvasPointer(root: RefObject<HTMLElement | null>): void {
       const direct = again || (e.pointerType !== 'mouse' && wasSelected && EDITABLE_BY_TAP.has(el.type));
       if (direct) {
         if (el.locked) return;
-        editPoint.at = { left: e.clientX, top: e.clientY };
+        textEntry.point = { left: e.clientX, top: e.clientY };
         select([id]);
         openSelected();
       }
@@ -255,12 +252,3 @@ export function useCanvasPointer(root: RefObject<HTMLElement | null>): void {
     };
   }, [root]);
 }
-
-export function editTable(id: Id, row: number, col: number): void {
-  useTableFocus.setState({ id, row, col });
-  startEditing(id);
-}
-
-export const leaveTool = () => {
-  if (useTools.getState().tool !== 'select') setTool('select');
-};

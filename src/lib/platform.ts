@@ -18,7 +18,7 @@ const SYMBOLS: Record<string, [apple: string, other: string]> = {
 
 /** `Mod+Shift+Z` → `['⌘', '⇧', 'Z']` or `['Ctrl', 'Shift', 'Z']` */
 export const shortcutKeys = (shortcut: string): string[] =>
-  shortcut.split('+').map((k) => SYMBOLS[k]?.[IS_APPLE ? 0 : 1] ?? k);
+  (shortcut === '+' ? ['+'] : shortcut.split('+')).map((k) => SYMBOLS[k]?.[IS_APPLE ? 0 : 1] ?? k);
 
 export const shortcutText = (shortcut: string) => shortcutKeys(shortcut).join(IS_APPLE ? '' : '+');
 

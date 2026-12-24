@@ -12,6 +12,7 @@ import { useInteraction } from '@/stores/interaction';
 import { setPreferences, usePreferences } from '@/stores/preferences';
 import { MAX_ZOOM, MIN_ZOOM, MINIMAP, setCamera, useViewport, visibleRect } from '@/stores/viewport';
 import type { BoardElement, Rect } from '@/types/model';
+import { useMinimap } from './useMinimap';
 
 const { width: W, height: H } = MINIMAP;
 
@@ -150,12 +151,12 @@ function ZoomField() {
 
 export function Navigator() {
   const open = usePreferences((s) => s.minimapOpen);
+  const visible = useMinimap();
   const min = useViewport((s) => s.zoom <= MIN_ZOOM + 0.001);
   const max = useViewport((s) => s.zoom >= MAX_ZOOM - 0.001);
-  const hasContent = useEditor((s) => s.order.length > 0);
   return (
     <div data-overlay-ui className="absolute right-3 bottom-3.5 z-20 flex flex-col items-end gap-2 max-lg:hidden">
-      {open && hasContent && (
+      {visible && (
         <div className="material overflow-hidden rounded-menu">
           <Minimap />
         </div>

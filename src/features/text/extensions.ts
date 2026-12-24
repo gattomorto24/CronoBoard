@@ -54,7 +54,6 @@ export const richTextExtensions = (placeholder: string) => [
     link: {
       openOnClick: false,
       autolink: true,
-      protocols: ['mailto', 'tel'],
       isAllowedUri: (url) => safeHref(/^[a-z][\w+.-]*:/i.test(url) ? url : `https://${url}`) !== null,
       HTMLAttributes: { rel: 'noopener noreferrer', target: '_blank' },
     },

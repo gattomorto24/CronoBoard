@@ -43,13 +43,13 @@
   }
 
   .btn-primary {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--shadow-1);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
+    background: color-mix(in srgb, var(--accent-fill) 92%, #000);
   }
 
   .btn-secondary {
@@ -514,9 +514,29 @@
   }
 
   @media (pointer: coarse) {
-    :root {
-      --control: 36px;
-      --row: 44px;
+    /* Small controls keep their look and grow an invisible 44px target. */
+    .icon-btn,
+    .switch,
+    .checkbox {
+      position: relative;
+    }
+
+    .icon-btn::before {
+      position: absolute;
+      inset: min(0px, calc((var(--size, var(--control)) - 44px) / 2));
+      content: '';
+    }
+
+    .switch::before {
+      position: absolute;
+      inset: -12px -5px;
+      content: '';
+    }
+
+    .checkbox::before {
+      position: absolute;
+      inset: -8px;
+      content: '';
     }
   }
 

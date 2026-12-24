@@ -4,8 +4,10 @@ import { navigate } from '@/app/router';
 import { Button } from '@/components/ui/Button';
 import { refreshThumbnail } from '@/features/boards/thumbnails';
 import { BoardCanvas } from '@/features/canvas/BoardCanvas';
+import { boundsOf } from '@/features/canvas/logic/bounds';
 import { contentCamera, revealElements } from '@/features/commands/actions';
 import { useEditorShortcuts } from '@/features/commands/useEditorShortcuts';
+import { loadTextEditor, watchTextEntry } from '@/features/text/entry';
 import { FormatBar } from '@/features/text/FormatBar';
 import { t } from '@/lib/i18n';
 import { releasePdfs } from '@/services/pdfRelease';
@@ -26,6 +28,7 @@ import { Toolbar } from './Toolbar';
 import { TopBar } from './TopBar';
 
 const SNAPSHOT_EVERY = 5 * 60_000;
+const PHONE_ZOOM = 0.6;
 
 /** Puts the camera where the board was left, or on its content the first time. */
 function placeCamera(): void {
@@ -33,12 +36,23 @@ function placeCamera(): void {
   if (board?.viewport) return setCamera(board.viewport);
   const { width, height } = useViewport.getState();
   const zoom = usePreferences.getState().defaultZoom;
-  setCamera(contentCamera({ padding: 88, maxZoom: Math.min(1.1, zoom) }) ?? { x: width / 2, y: height / 2, zoom });
+  const camera = contentCamera({ padding: 88, maxZoom: Math.min(1.1, zoom) }) ?? { x: width / 2, y: height / 2, zoom };
+  // On a phone a whole board is too small to read: start from its top left corner instead.
+  const bounds = width < 640 && camera.zoom < PHONE_ZOOM ? boundsOf(Object.values(useEditor.getState().elements), lookup) : null;
+  setCamera(bounds ? { x: 20 - bounds.x * PHONE_ZOOM, y: 76 - bounds.y * PHONE_ZOOM, zoom: PHONE_ZOOM } : camera);
 }
 
 function Workspace({ focus }: { focus: Id | undefined }) {
   const id = useEditor((s) => s.board!.id);
   useEditorShortcuts();
+
+  useEffect(watchTextEntry, []);
+
+  useEffect(() => {
+    // Ready before the first double click, without slowing the board down.
+    const timer = setTimeout(() => void loadTextEditor().catch(() => undefined), 300);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     placeCamera();

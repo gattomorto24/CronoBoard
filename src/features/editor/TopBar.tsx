@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ChevronLeft,
+  Command,
   CopyPlus,
   Ellipsis,
   Folder as FolderIcon,
@@ -23,6 +24,7 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { cssColor } from '@/design-system/tokens';
 import { duplicateFromEditor, trashWithUndo } from '@/features/boards/boardActions';
 import { entry } from '@/features/commands/menus';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { t } from '@/lib/i18n';
 import { db } from '@/storage/db';
 import { patchBoard, redo, undo, useEditor } from '@/stores/editor';
@@ -37,10 +39,23 @@ export function TopBar() {
   const [renaming, setRenaming] = useState(false);
   const folder = useLiveQuery(() => (board.folderId ? db.folders.get(board.folderId) : undefined), [board.folderId]);
 
+  const phone = useMediaQuery('(max-width: 639px)');
+  const favoriteLabel = board.favorite ? t('Remove from favorites') : t('Add to favorites');
+  const toggleFavorite = () => patchBoard({ favorite: !board.favorite }, true);
+
   const more = (): MenuEntry[] => [
+    // Buttons that do not fit in a phone's top bar.
+    ...(phone
+      ? [
+          entry('board.export'),
+          { label: favoriteLabel, icon: Star, onSelect: toggleFavorite },
+          { label: t('Search commands'), icon: Command, onSelect: () => useUi.setState({ paletteOpen: true }) },
+          { type: 'separator' as const },
+        ]
+      : []),
     entry('edit.find'),
     entry('view.fit'),
-    entry('view.minimap'),
+    ...(phone ? [] : [entry('view.minimap')]),
     { type: 'separator' },
     entry('board.versions'),
     entry('board.template'),
@@ -95,10 +110,10 @@ export function TopBar() {
           size={28}
           iconSize={15}
           filled={board.favorite}
-          className={board.favorite ? 'text-warning!' : ''}
+          className={`max-sm:hidden ${board.favorite ? 'text-warning!' : ''}`}
           aria-pressed={board.favorite}
-          label={board.favorite ? t('Remove from favorites') : t('Add to favorites')}
-          onClick={() => patchBoard({ favorite: !board.favorite }, true)}
+          label={favoriteLabel}
+          onClick={toggleFavorite}
         />
         <span className="ml-1.5">
           <SaveIndicator />

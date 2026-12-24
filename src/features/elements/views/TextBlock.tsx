@@ -1,12 +1,13 @@
 import { lazy, Suspense } from 'react';
 import { cssColor, FONT_STACKS } from '@/design-system/tokens';
 import { isDocEmpty } from '@/features/text/doc';
+import { loadTextEditor } from '@/features/text/entry';
 import { RichTextView } from '@/features/text/RichTextView';
 import { t } from '@/lib/i18n';
 import { update, useEditor } from '@/stores/editor';
 import type { RichNode, ShapeElement, StickyElement, TextElement, TextStyle } from '@/types/model';
 
-const RichTextEditor = lazy(() => import('@/features/text/RichTextEditor'));
+const RichTextEditor = lazy(loadTextEditor);
 
 export const typeStyles = (text: TextStyle, fallback: string): React.CSSProperties => ({
   fontFamily: FONT_STACKS[text.font],

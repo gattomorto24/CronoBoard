@@ -18,8 +18,11 @@ export function ConfirmHost() {
   return (
     <Dialog open={!!active} onClose={() => answer(false)} title={c.title} description={c.message} width={420} sheet={false}>
       <DialogFooter>
-        <Button onClick={() => answer(false)}>{t('Cancel')}</Button>
-        <Button variant={c.danger ? 'danger' : 'primary'} onClick={() => answer(true)} autoFocus>
+        {/* Enter must never confirm something that cannot be undone. */}
+        <Button onClick={() => answer(false)} autoFocus={c.danger}>
+          {t('Cancel')}
+        </Button>
+        <Button variant={c.danger ? 'danger' : 'primary'} onClick={() => answer(true)} autoFocus={!c.danger}>
           {c.confirmLabel}
         </Button>
       </DialogFooter>

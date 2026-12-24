@@ -149,7 +149,7 @@ function SingleSelection({ id }: { id: Id }) {
       {!el.locked && idle && !editing && (
         <>
           <RotateHandle rotation={el.rotation} />
-          {el.type !== 'drawing' && <Ports id={id} />}
+          {el.type !== 'drawing' && Math.min(rect.w, rect.h) >= 44 && <Ports id={id} />}
         </>
       )}
       <Badge el={el} />

@@ -56,6 +56,7 @@ import { elementName } from '@/features/elements/describe';
 import { downloadAsset } from '@/features/elements/fileActions';
 import { useTableFocus } from '@/features/elements/tableFocus';
 import { insertColumn, insertRow, patchCell, removeColumn, removeRow } from '@/features/elements/tableOps';
+import { useMinimap } from '@/features/editor/useMinimap';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { pickFiles } from '@/lib/download';
 import { t, tn } from '@/lib/i18n';
@@ -65,6 +66,7 @@ import { putAsset } from '@/storage/assets';
 import { db } from '@/storage/db';
 import { lookup, patchBoard, seal, update, useEditor } from '@/stores/editor';
 import { openDialog, toast, useUi } from '@/stores/ui';
+import { MINIMAP } from '@/stores/viewport';
 import type {
   BoardElement,
   CanvasConfig,
@@ -716,6 +718,7 @@ export function Inspector() {
   const pinned = useUi((s) => s.inspectorOpen);
   const phone = useMediaQuery('(max-width: 639px)');
   const narrow = useMediaQuery('(max-width: 859px)');
+  const minimap = useMinimap();
   const controls = useDragControls();
   const items = selection.flatMap((id) => elements[id] ?? []);
   // Small screens only show it on request, so it never covers what was just tapped.
@@ -746,10 +749,11 @@ export function Inspector() {
                 },
               }
             : {})}
+          style={phone ? undefined : ({ '--below': minimap ? `${MINIMAP.height + 74}px` : '66px' } as React.CSSProperties)}
           className={
             phone
               ? 'material absolute inset-x-0 bottom-0 z-40 flex max-h-[62dvh] flex-col rounded-t-dialog border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]'
-              : 'material absolute top-[calc(64px+env(safe-area-inset-top))] right-3 z-20 flex max-h-[calc(100%-64px-86px)] w-[272px] flex-col rounded-[16px]'
+              : 'material absolute top-[calc(64px+env(safe-area-inset-top))] right-3 z-20 flex max-h-[calc(100%-var(--below)-64px)] w-[272px] flex-col rounded-[16px]'
           }
         >
           {phone && (

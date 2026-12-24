@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import { sanitizeDoc } from '@/storage/schema/richtext';
 import { stopEditing } from '@/stores/editor';
 import type { RichNode } from '@/types/model';
+import { releaseTyping, textEntry } from './entry';
 import { richTextExtensions } from './extensions';
 
 /** The editor currently receiving input, so the format bar and inspector can drive it. */
@@ -26,7 +27,6 @@ export default function RichTextEditor({ doc, placeholder, label, onChange }: Pr
   const editor = useTiptap({
     extensions: richTextExtensions(placeholder),
     content: doc,
-    autofocus: 'end',
     // Synchronous first render: the static view is replaced in the same frame.
     immediatelyRender: true,
     shouldRerenderOnTransaction: false,
@@ -47,6 +47,23 @@ export default function RichTextEditor({ doc, placeholder, label, onChange }: Pr
   });
 
   useEffect(() => {
+    // TipTap may discard its first instance when the commit is delayed; the next one runs this again.
+    if (editor.isDestroyed) return;
+    // The caret goes where the double click was; anywhere else, to the end.
+    const { point } = textEntry;
+    textEntry.point = null;
+    const at = point && editor.view.posAtCoords(point);
+    editor.commands.setTextSelection(at ? at.pos : editor.state.doc.content.size);
+    // TipTap's own focus command waits a frame, long enough to lose a keystroke.
+    editor.view.dom.focus({ preventScroll: true });
+    releaseTyping().split('\n').forEach((line, i) => {
+      if (i) editor.commands.splitBlock();
+      if (line) editor.commands.insertContent({ type: 'text', text: line });
+    });
+  }, [editor]);
+
+  useEffect(() => {
+    if (editor.isDestroyed) return;
     useActiveText.setState({ editor });
     return () => {
       if (useActiveText.getState().editor === editor) useActiveText.setState({ editor: null });

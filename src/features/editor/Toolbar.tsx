@@ -21,7 +21,7 @@ import {
   Shapes,
   Spline,
   Square,
-  SquareRoundCorner,
+  Squircle,
   StickyNote,
   Table2,
   Triangle,
@@ -95,7 +95,7 @@ function ToolButton({ item, className = '' }: { item: ToolItem; className?: stri
 }
 
 const SHAPES: { kind: ShapeKind; label: string; icon: LucideIcon; className?: string }[] = [
-  { kind: 'rounded', label: 'Rounded rectangle', icon: SquareRoundCorner },
+  { kind: 'rounded', label: 'Rounded rectangle', icon: Squircle },
   { kind: 'rectangle', label: 'Rectangle', icon: Square },
   { kind: 'circle', label: 'Circle', icon: Circle },
   { kind: 'ellipse', label: 'Ellipse', icon: Circle, className: 'scale-y-70' },

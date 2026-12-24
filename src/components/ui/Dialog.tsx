@@ -26,6 +26,11 @@ export function Dialog({ open, onClose, title, description, width = 440, bare = 
           className={`dialog anim-dialog ${className}`}
           style={{ '--dialog-w': `${width}px` } as React.CSSProperties}
           data-sheet={sheet}
+          onOpenAutoFocus={(e) => {
+            // Fields with autoFocus already have it. Otherwise the dialog itself, not its close button.
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).focus({ preventScroll: true });
+          }}
           {...(description ? {} : { 'aria-describedby': undefined })}
         >
           {bare ? (

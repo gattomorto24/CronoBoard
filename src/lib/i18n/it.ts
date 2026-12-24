@@ -233,7 +233,7 @@ export const it: Record<string, string> = {
   'Move down': 'Sposta giù',
   'Folders keep related boards together.': 'Le cartelle tengono insieme le lavagne collegate.',
   'Your boards never leave this device. Open storage settings.': 'Le tue lavagne non lasciano mai questo dispositivo. Apri le impostazioni di archiviazione.',
-  'Saved on this device': 'Salvato sul dispositivo',
+  'Saved on this device': 'Salvato qui',
   'Rename workspace': 'Rinomina lo spazio',
   'Import & Export': 'Importa ed esporta',
   Settings: 'Impostazioni',
