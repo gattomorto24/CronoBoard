@@ -1,0 +1,455 @@
+.board-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--canvas);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  isolation: isolate;
+}
+
+.board-canvas[data-cursor='grab'] {
+  cursor: grab;
+}
+
+.board-canvas[data-cursor='grab'] * {
+  cursor: inherit !important;
+}
+
+.board-canvas[data-cursor='grabbing'],
+.board-canvas[data-cursor='grabbing'] * {
+  cursor: grabbing !important;
+}
+
+.board-canvas[data-cursor='crosshair'],
+.board-canvas[data-cursor='crosshair'] .el {
+  cursor: crosshair;
+}
+
+.board-canvas[data-cursor='text'],
+.board-canvas[data-cursor='text'] .el {
+  cursor: text;
+}
+
+.board-canvas[data-cursor='none'],
+.board-canvas[data-cursor='none'] * {
+  cursor: none !important;
+}
+
+.board-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* No `will-change` here: with a full board the browser spent up to 180 ms per frame rebuilding its layers. */
+.board-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.el {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 50%;
+  outline: none;
+}
+
+.el:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.el-enter {
+  animation: el-enter 180ms var(--ease-out);
+}
+
+/* `scale` and `opacity` leave the positioning transform alone. */
+@keyframes el-enter {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.el-ghost {
+  position: absolute;
+  pointer-events: none;
+  animation: el-exit 130ms ease-in forwards;
+}
+
+@keyframes el-exit {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ── Sticky ── */
+.sticky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px rgb(23 23 40 / 0.055), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  overflow: hidden;
+}
+
+.sticky[data-shadow='true'] {
+  box-shadow: inset 0 0 0 1px rgb(23 23 40 / 0.055), inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 1px 2px rgb(23 23 40 / 0.05), 0 8px 20px -8px rgb(23 23 40 / 0.16);
+}
+
+.sticky-title {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1em;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+}
+
+/* ── Card-like elements: checklist, table, code, file ── */
+.card-el {
+  width: 100%;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: 0 1px 2px rgb(23 23 40 / 0.04), 0 8px 24px -12px rgb(23 23 40 / 0.14);
+  overflow: hidden;
+}
+
+.checklist {
+  padding: 14px 14px 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.checklist-title,
+.checklist-text {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  letter-spacing: 0;
+  font-feature-settings: normal;
+  field-sizing: content;
+}
+
+.checklist-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.checklist-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.checklist-row .checkbox {
+  margin-top: 1px;
+}
+
+.checklist-row[data-done='true'] .checklist-text {
+  color: var(--c-ink-3);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.checklist-row .row-tools {
+  position: absolute;
+  top: 3px;
+  right: -4px;
+  display: flex;
+  border-radius: 7px;
+  background: var(--c-surface);
+  opacity: 0;
+  transition: opacity 100ms;
+}
+
+.checklist-row:hover .row-tools,
+.checklist-row:focus-within .row-tools {
+  opacity: 1;
+}
+
+.checklist-row[data-dragging='true'] {
+  opacity: 0.45;
+}
+
+/* ── Table ── */
+.table-el {
+  display: grid;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.table-cell {
+  position: relative;
+  min-height: 38px;
+  padding: 9px 12px;
+  border-right: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+  font-feature-settings: normal;
+}
+
+.table-cell[data-last-col='true'] {
+  border-right: 0;
+}
+
+.table-cell[data-last-row='true'] {
+  border-bottom: 0;
+}
+
+.table-cell[data-header='true'] {
+  background: var(--c-surface-2);
+  font-weight: 600;
+}
+
+.table-cell[data-active='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.table-cell > textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.table-col-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  margin-left: -5px;
+  cursor: col-resize;
+  z-index: 1;
+}
+
+.table-col-handle:hover {
+  background: linear-gradient(to right, transparent 3.5px, var(--accent) 3.5px 5.5px, transparent 5.5px);
+}
+
+/* ── Code ── */
+.code-el {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.code-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  padding: 12px 0 14px;
+}
+
+.code-lines {
+  padding: 0 0 0 14px;
+  color: var(--c-ink-3);
+  text-align: right;
+  user-select: none;
+}
+
+.code-text {
+  position: relative;
+  padding: 0 14px;
+  min-width: 0;
+}
+
+.code-text pre,
+.code-text textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.code-text textarea {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0 14px;
+  color: transparent;
+  caret-color: var(--c-ink);
+  outline: none;
+  resize: none;
+  overflow: hidden;
+}
+
+/* ── Overlay (screen space) ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sel-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 50%;
+}
+
+.sel-outline {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+}
+
+.sel-handle {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.sel-handle::after {
+  content: '';
+  position: absolute;
+  inset: 6.5px;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(23 23 40 / 0.16);
+}
+
+.sel-handle[data-edge='true']::after {
+  display: none;
+}
+
+.sel-handle[data-pill='x']::after {
+  inset: 3px 8.5px;
+  border-radius: 4px;
+}
+
+.size-badge {
+  position: absolute;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 16px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.port {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.port::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface);
+  opacity: 0.75;
+  transition: scale 110ms var(--ease-out), opacity 110ms, background-color 110ms;
+}
+
+.port:hover::after {
+  scale: 1.45;
+  opacity: 1;
+  background: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .sel-handle {
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+  }
+
+  .sel-handle::after {
+    inset: 16px;
+  }
+
+  .sel-handle[data-pill='x']::after {
+    inset: 12px 19px;
+  }
+
+  .port {
+    width: 40px;
+    height: 40px;
+    margin: -20px;
+  }
+}
+
+.hl-keyword { color: var(--hl-keyword); }
+.hl-string { color: var(--hl-string); }
+.hl-number { color: var(--hl-number); }
+.hl-title { color: var(--hl-title); }
+.hl-type { color: var(--hl-type); }
+.hl-comment { color: var(--hl-comment); font-style: italic; }
+.hl-attr { color: var(--hl-attr); }
+.hl-meta { color: var(--hl-meta); }
