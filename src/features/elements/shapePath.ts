@@ -67,9 +67,9 @@ export function labelInsets(shape: ShapeElement['shape']): [number, number, numb
   }
 }
 
-/** Space around the label, [horizontal, vertical]. Large rounded cards need more than small chips. */
+/** Space around the label, [horizontal, vertical]. Large rounded cards need more than small chips, and thin tags hardly any. */
 export function labelPadding(el: Pick<ShapeElement, 'w' | 'h' | 'radius' | 'shape'>): [number, number] {
   const wish = el.shape === 'rounded' ? Math.min(el.radius * 1.1, 24) : 12;
-  const within = (side: number) => Math.round(Math.max(10, Math.min(wish, side * 0.1)));
+  const within = (side: number) => Math.round(Math.max(Math.min(10, side * 0.14), Math.min(wish, side * 0.1)));
   return [within(el.w), within(el.h)];
 }

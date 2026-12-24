@@ -109,9 +109,14 @@ function Workspace({ focus }: { focus: Id | undefined }) {
       }
     });
     const off = onRemoteChange(id, async () => {
-      if (autosaver()?.pending) return;
-      const fresh = await loadBoard(id);
-      if (!fresh || autosaver()?.pending || useEditor.getState().board?.id !== id) return;
+      // Changes made here are written first. Saves are per element, so both sides survive.
+      let fresh: Awaited<ReturnType<typeof loadBoard>>;
+      do {
+        await autosaver()?.flush();
+        if (useEditor.getState().saveStatus === 'error') return;
+        fresh = await loadBoard(id);
+        if (!fresh || useEditor.getState().board?.id !== id) return;
+      } while (autosaver()?.pending);
       reloadElements(fresh.elements, { ...fresh.board, viewport: useEditor.getState().board!.viewport });
       last = useEditor.getState().revision;
     });

@@ -46,7 +46,11 @@ export function useVisibleIds(): Id[] {
       if (stale) schedule();
     });
     const offEditor = useEditor.subscribe((s, p) => {
-      if (s.order !== p.order || s.elements !== p.elements || s.selection !== p.selection) schedule();
+      // A new element has to exist before the next key press, or the first letters are lost.
+      if (s.order !== p.order) {
+        cancelAnimationFrame(frame);
+        compute();
+      } else if (s.elements !== p.elements || s.selection !== p.selection || s.editingId !== p.editingId) schedule();
     });
     compute();
     return () => {
