@@ -6,6 +6,8 @@ import type { BoardElement, Id, Rect } from '@/types/model';
 import { elementBounds } from './logic/bounds';
 
 const MARGIN = 500;
+/** Elements mounted per frame. Zooming out on a full board would otherwise freeze for a moment. */
+const BUDGET = 60;
 const boxes = new WeakMap<BoardElement, Rect>();
 
 function boundsFor(el: BoardElement): Rect {
@@ -27,6 +29,7 @@ export function useVisibleIds(): Id[] {
     let covered: Rect | null = null;
     let coveredZoom = 0;
     let frame = 0;
+    let shown = new Set<Id>();
     const compute = () => {
       frame = 0;
       const { elements, order, selection, editingId } = useEditor.getState();
@@ -35,7 +38,14 @@ export function useVisibleIds(): Id[] {
       const area = covered;
       const keep = new Set(selection);
       if (editingId) keep.add(editingId);
-      const next = order.filter((id) => keep.has(id) || intersects(boundsFor(elements[id]!), area));
+      let budget = shown.size ? BUDGET : Infinity;
+      const next = order.filter((id) => {
+        if (keep.has(id)) return true;
+        if (!intersects(boundsFor(elements[id]!), area)) return false;
+        return shown.has(id) || budget-- > 0;
+      });
+      shown = new Set(next);
+      if (budget < 0) schedule();
       setIds((prev) => (prev.length === next.length && prev.every((id, i) => id === next[i]) ? prev : next));
     };
     const schedule = () => {

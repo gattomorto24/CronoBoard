@@ -57,7 +57,7 @@ export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
           <input autoFocus type="search" className="field pl-8!" placeholder={t('Search shortcuts')} aria-label={t('Search shortcuts')} value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
       </div>
-      <div className="min-h-0 flex-1 columns-2 gap-10 overflow-y-auto px-5 pb-6 max-sm:columns-1">
+      <div tabIndex={0} role="region" aria-label={t('Keyboard shortcuts')} className="min-h-0 flex-1 columns-2 gap-10 overflow-y-auto px-5 pb-6 max-sm:columns-1">
         {visible.map((s) => (
           <section key={s.title} className="mb-5 break-inside-avoid">
             <h3 className="mb-1 text-label font-semibold text-ink-2">{s.title}</h3>

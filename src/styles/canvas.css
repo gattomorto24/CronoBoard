@@ -44,6 +44,7 @@
   pointer-events: none;
 }
 
+/* No `will-change` here: with a full board the browser spent up to 180 ms per frame rebuilding its layers. */
 .board-world {
   position: absolute;
   top: 0;
@@ -51,11 +52,6 @@
   width: 0;
   height: 0;
   transform-origin: 0 0;
-}
-
-/* Keep one composited layer while the camera moves; drop it afterwards so text is re-rasterised crisply. */
-.board-world[data-moving='true'] {
-  will-change: transform;
 }
 
 .el {

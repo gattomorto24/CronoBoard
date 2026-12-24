@@ -88,12 +88,12 @@
 
 /* Accent: solid colour, hover, readable-as-text variant, and what goes on top of it. */
 :root,
-:root[data-accent='blue'] { --accent: #3478f6; --accent-fill: #2b6fee; --accent-hover: #2468e5; --accent-ink: #1f62dc; --on-accent: #fff; }
-:root[data-accent='teal'] { --accent: #12908a; --accent-fill: #0d7f79; --accent-hover: #0d7f79; --accent-ink: #0c7872; --on-accent: #fff; }
-:root[data-accent='green'] { --accent: #278c5b; --accent-fill: #1f7b4f; --accent-hover: #1f7b4f; --accent-ink: #1b7a4c; --on-accent: #fff; }
-:root[data-accent='orange'] { --accent: #d9651a; --accent-fill: #b44f0d; --accent-hover: #c45812; --accent-ink: #b44f0d; --on-accent: #fff; }
-:root[data-accent='red'] { --accent: #dc3e44; --accent-fill: #c9353a; --accent-hover: #c9353a; --accent-ink: #c22f35; --on-accent: #fff; }
-:root[data-accent='pink'] { --accent: #d2437f; --accent-fill: #bd366f; --accent-hover: #bd366f; --accent-ink: #b52f68; --on-accent: #fff; }
+:root[data-accent='blue'] { --accent: #3478f6; --accent-fill: #2b6fee; --accent-hover: #2468e5; --accent-ink: #1c58c6; --on-accent: #fff; }
+:root[data-accent='teal'] { --accent: #12908a; --accent-fill: #0d7f79; --accent-hover: #0d7f79; --accent-ink: #0b6a65; --on-accent: #fff; }
+:root[data-accent='green'] { --accent: #278c5b; --accent-fill: #1f7b4f; --accent-hover: #1f7b4f; --accent-ink: #186c43; --on-accent: #fff; }
+:root[data-accent='orange'] { --accent: #d9651a; --accent-fill: #b44f0d; --accent-hover: #a0460c; --accent-ink: #a0460c; --on-accent: #fff; }
+:root[data-accent='red'] { --accent: #dc3e44; --accent-fill: #c9353a; --accent-hover: #c9353a; --accent-ink: #af2a30; --on-accent: #fff; }
+:root[data-accent='pink'] { --accent: #d2437f; --accent-fill: #bd366f; --accent-hover: #bd366f; --accent-ink: #aa2c62; --on-accent: #fff; }
 :root[data-accent='graphite'] { --accent: #4b4b55; --accent-fill: #4b4b55; --accent-hover: #3b3b44; --accent-ink: #3b3b44; --on-accent: #fff; }
 
 :root[data-theme='dark'],
@@ -101,7 +101,7 @@
 :root[data-theme='dark'][data-accent='teal'] { --accent: #48c2bb; --accent-fill: #48c2bb; --accent-hover: #62d0c9; --accent-ink: #62d0c9; --on-accent: #06201f; }
 :root[data-theme='dark'][data-accent='green'] { --accent: #46c88a; --accent-fill: #46c88a; --accent-hover: #5fd49c; --accent-ink: #62d79e; --on-accent: #062114; }
 :root[data-theme='dark'][data-accent='orange'] { --accent: #ff9f57; --accent-fill: #ff9f57; --accent-hover: #ffb075; --accent-ink: #ffb075; --on-accent: #2a1503; }
-:root[data-theme='dark'][data-accent='red'] { --accent: #f06469; --accent-fill: #f06469; --accent-hover: #f58084; --accent-ink: #f58084; --on-accent: #2a0809; }
+:root[data-theme='dark'][data-accent='red'] { --accent: #f06469; --accent-fill: #f06469; --accent-hover: #f58084; --accent-ink: #fc8589; --on-accent: #2a0809; }
 :root[data-theme='dark'][data-accent='pink'] { --accent: #f27baa; --accent-fill: #f27baa; --accent-hover: #f694bb; --accent-ink: #f694bb; --on-accent: #2b0a18; }
 :root[data-theme='dark'][data-accent='graphite'] { --accent: #c9c9d2; --accent-fill: #c9c9d2; --accent-hover: #dcdce3; --accent-ink: #dcdce3; --on-accent: #17171a; }
 

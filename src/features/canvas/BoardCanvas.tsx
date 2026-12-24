@@ -26,9 +26,8 @@ function World() {
     const paint = () => {
       const node = ref.current;
       if (!node) return;
-      const { x, y, zoom, moving } = useViewport.getState();
+      const { x, y, zoom } = useViewport.getState();
       node.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
-      node.dataset['moving'] = String(moving);
     };
     paint();
     return useViewport.subscribe(paint);

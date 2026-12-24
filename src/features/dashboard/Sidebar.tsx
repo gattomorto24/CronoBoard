@@ -206,9 +206,10 @@ export function SidebarContent({ boards, folders, current, collapse }: { boards:
             { label: t('Settings'), icon: Settings, shortcut: 'Mod+,', onSelect: () => openDialog({ kind: 'settings' }) },
           ]}
           trigger={
-            <button type="button" className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control px-1.5 text-left hover:bg-hover data-[state=open]:bg-hover" aria-label={t('Workspace menu')}>
+            <button type="button" className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control px-1.5 text-left hover:bg-hover data-[state=open]:bg-hover">
               <LogoMark size={24} />
               <span className="tight min-w-0 flex-1 truncate text-body font-semibold">{workspace?.name ?? 'CronoBoard'}</span>
+              <span className="sr-only">{t('Workspace menu')}</span>
               <ChevronsUpDown size={14} className="text-ink-3" aria-hidden />
             </button>
           }
