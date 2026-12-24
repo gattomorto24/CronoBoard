@@ -1,0 +1,166 @@
+/* Interface tokens. Colours for board content live in design-system/tokens.ts. */
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --canvas: #fafafc;
+  --surface: #ffffff;
+  --surface-2: #f0f0f3;
+  --surface-3: #e7e7ec;
+  --line: #e2e2e7;
+  --line-strong: #cfcfd7;
+  --ink: #17171a;
+  --ink-2: #64646f;
+  --ink-3: #92929d;
+  --success: #30a46c;
+  --success-ink: #1b7a4c;
+  --warning: #e5a02d;
+  --warning-ink: #93600a;
+  --danger: #e5484d;
+  --danger-ink: #c9353a;
+
+  --material: rgb(255 255 255 / 0.8);
+  --material-line: rgb(23 23 26 / 0.09);
+  --material-edge: rgb(255 255 255 / 0.85);
+  --hover: rgb(23 23 26 / 0.05);
+  --press: rgb(23 23 26 / 0.09);
+  --scrim: rgb(23 23 26 / 0.28);
+
+  --shadow-1: 0 1px 2px rgb(23 23 40 / 0.05);
+  --shadow-2: 0 1px 2px rgb(23 23 40 / 0.05), 0 6px 18px -6px rgb(23 23 40 / 0.12);
+  --shadow-3: 0 1px 2px rgb(23 23 40 / 0.06), 0 12px 36px -10px rgb(23 23 40 / 0.2);
+  --shadow-4: 0 2px 6px rgb(23 23 40 / 0.06), 0 28px 72px -18px rgb(23 23 40 / 0.32);
+
+  --control: 32px;
+  --row: 32px;
+
+  --ink-blend: multiply;
+
+  --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111113;
+  --canvas: #17171a;
+  --surface: #202024;
+  --surface-2: #28282d;
+  --surface-3: #34343a;
+  --line: #34343a;
+  --line-strong: #4a4a52;
+  --ink: #f5f5f7;
+  --ink-2: #a4a4ae;
+  --ink-3: #73737d;
+  --success: #46c88a;
+  --success-ink: #62d79e;
+  --warning: #f0b44c;
+  --warning-ink: #f0b44c;
+  --danger: #f06469;
+  --danger-ink: #f58084;
+  --ink-blend: normal;
+
+  --material: rgb(38 38 43 / 0.82);
+  --material-line: rgb(255 255 255 / 0.1);
+  --material-edge: rgb(255 255 255 / 0.07);
+  --hover: rgb(255 255 255 / 0.06);
+  --press: rgb(255 255 255 / 0.1);
+  --scrim: rgb(0 0 0 / 0.5);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  --shadow-3: 0 1px 2px rgb(0 0 0 / 0.35), 0 14px 40px -12px rgb(0 0 0 / 0.65);
+  --shadow-4: 0 2px 6px rgb(0 0 0 / 0.35), 0 32px 80px -20px rgb(0 0 0 / 0.8);
+}
+
+:root[data-density='compact'] {
+  --control: 28px;
+  --row: 28px;
+}
+
+/* Accent: solid colour, hover, readable-as-text variant, and what goes on top of it. */
+:root,
+:root[data-accent='blue'] { --accent: #3478f6; --accent-hover: #2468e5; --accent-ink: #1f62dc; --on-accent: #fff; }
+:root[data-accent='teal'] { --accent: #12908a; --accent-hover: #0d7f79; --accent-ink: #0c7872; --on-accent: #fff; }
+:root[data-accent='green'] { --accent: #278c5b; --accent-hover: #1f7b4f; --accent-ink: #1b7a4c; --on-accent: #fff; }
+:root[data-accent='orange'] { --accent: #d9651a; --accent-hover: #c45812; --accent-ink: #b44f0d; --on-accent: #fff; }
+:root[data-accent='red'] { --accent: #dc3e44; --accent-hover: #c9353a; --accent-ink: #c22f35; --on-accent: #fff; }
+:root[data-accent='pink'] { --accent: #d2437f; --accent-hover: #bd366f; --accent-ink: #b52f68; --on-accent: #fff; }
+:root[data-accent='graphite'] { --accent: #4b4b55; --accent-hover: #3b3b44; --accent-ink: #3b3b44; --on-accent: #fff; }
+
+:root[data-theme='dark'],
+:root[data-theme='dark'][data-accent='blue'] { --accent: #5b96ff; --accent-hover: #74a6ff; --accent-ink: #84b0ff; --on-accent: #0c1426; }
+:root[data-theme='dark'][data-accent='teal'] { --accent: #48c2bb; --accent-hover: #62d0c9; --accent-ink: #62d0c9; --on-accent: #06201f; }
+:root[data-theme='dark'][data-accent='green'] { --accent: #46c88a; --accent-hover: #5fd49c; --accent-ink: #62d79e; --on-accent: #062114; }
+:root[data-theme='dark'][data-accent='orange'] { --accent: #ff9f57; --accent-hover: #ffb075; --accent-ink: #ffb075; --on-accent: #2a1503; }
+:root[data-theme='dark'][data-accent='red'] { --accent: #f06469; --accent-hover: #f58084; --accent-ink: #f58084; --on-accent: #2a0809; }
+:root[data-theme='dark'][data-accent='pink'] { --accent: #f27baa; --accent-hover: #f694bb; --accent-ink: #f694bb; --on-accent: #2b0a18; }
+:root[data-theme='dark'][data-accent='graphite'] { --accent: #c9c9d2; --accent-hover: #dcdce3; --accent-ink: #dcdce3; --on-accent: #17171a; }
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --accent-soft-2: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-hover: var(--hover);
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+
+  --text-*: initial;
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-card: 15px;
+  --text-card--line-height: 22px;
+  --text-section: 18px;
+  --text-section--line-height: 26px;
+  --text-page: 26px;
+  --text-page--line-height: 34px;
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-menu: 12px;
+  --radius-card: 14px;
+  --radius-dialog: 18px;
+  --radius-bar: 18px;
+  --radius-full: 999px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1100px;
+  --breakpoint-xl: 1400px;
+}

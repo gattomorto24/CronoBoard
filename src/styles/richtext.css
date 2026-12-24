@@ -1,0 +1,217 @@
+/*
+ * One stylesheet for both the live editor and the static view, so entering edit mode
+ * never shifts a line. features/import-export/scene mirrors these metrics for exports.
+ */
+.rich {
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-feature-settings: normal;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  outline: none;
+  text-align: inherit;
+}
+
+/* Vertical rhythm: lines of plain text sit together, anything else gets some air. */
+.rich :where(p, h1, h2, h3, ul, ol, li, blockquote, pre) {
+  margin: 0;
+}
+
+.rich > * + *,
+.rich blockquote > * + * {
+  margin-top: 0.35em;
+}
+
+.rich li > * + * {
+  margin-top: 0.2em;
+}
+
+.rich p + p {
+  margin-top: 0;
+}
+
+.rich :is(h1, h2, h3) + * {
+  margin-top: 0.2em;
+}
+
+.rich h1,
+.rich h2,
+.rich h3 {
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: wrap;
+}
+
+.rich h1 {
+  font-size: 1.75em;
+}
+
+.rich h2 {
+  font-size: 1.35em;
+}
+
+.rich h3 {
+  font-size: 1.12em;
+}
+
+.rich ul,
+.rich ol {
+  padding: 0;
+  list-style: none;
+}
+
+.rich ol {
+  counter-reset: item;
+}
+
+.rich li {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+.rich li + li {
+  margin-top: 0.2em;
+}
+
+.rich ul:not([data-type='taskList']) > li::before {
+  content: '';
+  position: absolute;
+  top: calc(0.5lh - 0.17em);
+  left: 0.42em;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.rich ol > li {
+  counter-increment: item;
+}
+
+.rich ol > li::before {
+  content: counter(item) '.';
+  position: absolute;
+  left: 0;
+  min-width: 1.2em;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.rich ul[data-type='taskList'] > li {
+  display: block;
+}
+
+.rich ul[data-type='taskList'] > li > label {
+  position: absolute;
+  top: calc(0.5lh - 0.5em);
+  left: 0;
+  width: 1em;
+  height: 1em;
+  display: block;
+  user-select: none;
+}
+
+.rich ul[data-type='taskList'] > li > label > input {
+  appearance: none;
+  display: block;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 0.28em;
+  cursor: pointer;
+}
+
+.rich ul[data-type='taskList'] > li > label > input:checked {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 8.4l2.8 2.8 5.6-6'/%3E%3C/svg%3E")
+    center / 100%;
+}
+
+.rich ul[data-type='taskList'] > li > label > span {
+  display: none;
+}
+
+.rich ul[data-type='taskList'] > li[data-checked='true'] > div {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.rich blockquote {
+  padding-left: 0.85em;
+  border-left: 3px solid color-mix(in srgb, currentColor 22%, transparent);
+  opacity: 0.82;
+}
+
+.rich pre {
+  padding: 0.6em 0.75em;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.rich :not(pre) > code {
+  padding: 0.1em 0.32em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.rich pre code {
+  font: inherit;
+}
+
+.rich * + hr,
+.rich hr + * {
+  margin-top: 0.7em;
+}
+
+.rich hr {
+  height: 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.rich a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.rich mark {
+  padding: 0.05em 0;
+  border-radius: 0.2em;
+  background: color-mix(in srgb, var(--mark, var(--c-yellow)) 38%, transparent);
+  color: inherit;
+}
+
+.rich strong {
+  font-weight: 650;
+}
+
+.rich .is-placeholder:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: color-mix(in srgb, currentColor 42%, transparent);
+  pointer-events: none;
+}
+
+.rich.ProseMirror {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ProseMirror-trailingBreak {
+  line-height: inherit;
+}
