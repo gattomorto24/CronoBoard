@@ -2,10 +2,11 @@
 <h1 align="center">CronoBoard</h1>
 <p align="center"><strong>Make space for your ideas.</strong><br>
 An infinite canvas for notes, drawings and connected ideas. It runs in the browser, works offline and keeps everything on your device.</p>
+<p align="center"><a href="https://cronoboard.netlify.app"><strong>Open CronoBoard</strong></a></p>
 
 ![The CronoBoard editor](docs/images/editor-light.webp)
 
-No account, no subscription, no server. Open the address and start.
+No account, no subscription, no server. Open [cronoboard.netlify.app](https://cronoboard.netlify.app) and start.
 
 ## What it does
 
