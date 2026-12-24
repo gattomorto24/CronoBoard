@@ -88,7 +88,7 @@ export const BoardCard = memo(function BoardCard({ board, folders, hit }: Props)
         <div className="flex items-start gap-2.5 px-1 pt-2.5">
           <span className="mt-[7px] size-2 shrink-0 rounded-full" style={{ background: cssColor(board.color) }} aria-hidden />
           <div className="min-w-0 flex-1">
-            <h3 className="w-550 tight truncate text-body">{board.name}</h3>
+            <h3 className="font-[550] tight truncate text-body">{board.name}</h3>
             <p className="flex text-label text-ink-2">
               <Details board={board} hit={hit} />
             </p>
@@ -112,7 +112,7 @@ export const BoardRow = memo(function BoardRow({ board, folders, hit }: Props) {
         <CoverLink board={board} hit={hit} />
         <Thumbnail board={board} className="h-11 w-[70px] shrink-0 rounded-sm border border-line" />
         <div className="min-w-0 flex-1">
-          <h3 className="w-550 tight flex items-center gap-2 text-body">
+          <h3 className="font-[550] tight flex items-center gap-2 text-body">
             <span className="truncate">{board.name}</span>
             <span className="size-2 shrink-0 rounded-full" style={{ background: cssColor(board.color) }} aria-hidden />
           </h3>
@@ -147,7 +147,7 @@ export const RecentTile = memo(function RecentTile({ board, folders }: Props) {
         <CoverLink board={board} />
         <Thumbnail board={board} className="h-[52px] w-[83px] shrink-0 rounded-[9px] border border-line" />
         <div className="min-w-0">
-          <h3 className="w-550 tight truncate text-body">{board.name}</h3>
+          <h3 className="font-[550] tight truncate text-body">{board.name}</h3>
           <p className="truncate text-label text-ink-2">{t('Opened {when}', { when: formatRelative(board.openedAt ?? board.updatedAt).toLowerCase() })}</p>
         </div>
       </li>

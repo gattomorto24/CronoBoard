@@ -85,18 +85,6 @@
   letter-spacing: -0.022em;
 }
 
-@utility w-450 {
-  font-weight: 450;
-}
-
-@utility w-550 {
-  font-weight: 550;
-}
-
-@utility w-650 {
-  font-weight: 650;
-}
-
 @utility tnum {
   font-variant-numeric: tabular-nums;
 }

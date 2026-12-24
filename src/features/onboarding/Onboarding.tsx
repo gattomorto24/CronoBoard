@@ -156,7 +156,7 @@ export default function Onboarding() {
             transition={{ duration: 0.24, ease: [0.22, 0.8, 0.3, 1] }}
           >
             {step === 0 && <CanvasVignette className="mb-10 max-sm:-mx-10 max-sm:scale-[0.84]" />}
-            <h1 ref={heading} tabIndex={-1} className="w-650 tighter text-center text-display outline-none max-sm:text-[27px] max-sm:leading-9">
+            <h1 ref={heading} tabIndex={-1} className="font-[650] tighter text-center text-display outline-none max-sm:text-[27px] max-sm:leading-9">
               {titles[step]}
             </h1>
             <p className="mt-2 mb-9 text-center text-card text-ink-2">{texts[step]}</p>

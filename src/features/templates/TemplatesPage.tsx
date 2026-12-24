@@ -105,7 +105,7 @@ export default function TemplatesPage() {
                       </span>
                     )}
                   </span>
-                  <span className="w-550 tight mt-2.5 block px-1 text-body">{template.name}</span>
+                  <span className="font-[550] tight mt-2.5 block px-1 text-body">{template.name}</span>
                   <span className="line-clamp-2 px-1 text-small text-ink-2">{template.description}</span>
                 </button>
               </li>

@@ -1,6 +1,6 @@
 import { naturalHeight } from '@/features/import-export/scene/elements';
 import { prepareText } from '@/features/import-export/scene/scene';
-import { t } from '@/lib/i18n';
+import { getLanguage, t } from '@/lib/i18n';
 import { DEFAULT_CANVAS } from '@/storage/schema/validate';
 import type { BoardColor, BoardElement, GridType, Template, TemplateCategory } from '@/types/model';
 import { Composer } from './composer';
@@ -40,7 +40,7 @@ let builtFor = '';
 
 /** Built once per language. Boards are plain element lists, the same data a user would create by hand. */
 export function builtInTemplates(): Template[] {
-  const language = document.documentElement.lang;
+  const language = getLanguage();
   if (library && builtFor === language) return library;
   builtFor = language;
   library = ENTRIES.map(({ id, name, description, category, color, grid, build }) => {
